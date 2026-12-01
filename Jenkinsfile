@@ -68,7 +68,7 @@ pipeline {
     }
     triggers {
         // nightly on master, after the interpreter builds
-        cron(env.BRANCH_NAME == 'master' ? 'H 3 * * *' : '')
+        cron(env.BRANCH_NAME == 'master' ? 'H 7 * * *' : '')
     }
     options {
         skipDefaultCheckout()
