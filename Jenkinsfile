@@ -29,7 +29,7 @@ def parseMatrix(String text) {
 // Mail failures must not turn UNSTABLE into FAILURE
 def notify(String subject, String body) {
     try {
-        emailext to: 'link@dyalog.com', subject: subject, body: body, mimeType: 'text/plain'
+        emailext to: 'link@dyalog.com', replyTo: 'link@dyalog.com', subject: subject, body: body, mimeType: 'text/plain'
     } catch (err) {
         echo "WARNING: could not send mail to link@dyalog.com (${err}) - the build result is not affected"
     }
