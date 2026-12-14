@@ -4,15 +4,20 @@ name: mkdocs-mike-deploy
 
 # Controls when the workflow will run
 on:
-  # Triggers the workflow on push or pull request events but only for the master branch
+  # Triggers the workflow on pushes to the 4.2 maintenance branch
   push:
-    branches: [master]
+    branches: ['4.2']
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# Every branch that publishes docs pushes to gh-pages: one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -47,5 +52,6 @@ jobs:
           git config user.email "DyalogGithubActions@github.com"
           git fetch origin gh-pages --depth=1
           
-          mike deploy ${MAJMIN}
-          mike alias --update-aliases --push --allow-empty ${MAJMIN} dev
+          # A maintenance branch publishes its own version only; the "dev" and
+          # "latest" aliases are managed by master.
+          mike deploy --push ${MAJMIN}
