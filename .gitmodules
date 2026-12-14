@@ -5,3 +5,8 @@
 [submodule "qse"]
 	path = qse
 	url = https://github.com/dyalog/qse
+
+[submodule "docs/documentation-theme-zensical"]
+	path = docs/documentation-theme-zensical
+	url = https://github.com/Bombardier-C-Kram/documentation-theme-zensical.git
+	branch = main

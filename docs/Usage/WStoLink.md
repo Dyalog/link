@@ -4,7 +4,7 @@ In order to start using Link to maintain code that resides in a workspace, you f
 
 The simplest way to do this is to use [Link.Export](../API/Link.Export.md). In principle, it should be possible to write the entire contents of any workspace to an empty folder called `/folder/name` using the following:
 
-```APL
+```apl
       'options' ⎕NS ⍬
       options.(arrays sysVars)←1
       options ⎕SE.Link.Export # '/folder/name'
@@ -12,7 +12,7 @@ The simplest way to do this is to use [Link.Export](../API/Link.Export.md). In p
 
 or equivalently, using the user command:
 
-```APL
+```apl
       ]link.export # /folder/name -arrays -sysvars
 ```
 

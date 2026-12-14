@@ -1,0 +1,93 @@
+# Deploy docs (Zensical) using mike for the version found using CI/inject_version.sh
+#
+# master publishes its own major.minor and the "dev" alias. Until that version
+# has a release tag (vX.Y.Z) it is a beta: published, but hidden from the
+# version selector. Pushing the release tag shows it and moves "latest" to it.
+
+name: docs-deploy
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on pushes to master, and on release tags
+  push:
+    branches: [master]
+    tags: ['v*']
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Every branch that publishes docs pushes to gh-pages: one at a time.
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  docs_deploy:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out docs theme
+        run: git submodule update --init docs/documentation-theme-zensical
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r CI/requirements.txt
+      - name: Git info
+        id: gitinfo
+        run: |
+          echo "GIT_INFO=${GITHUB_REF_NAME}:$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+          echo "BUILD_DATE=$(date +'%Y-%m-%d')" >> "$GITHUB_OUTPUT"
+          echo "CURRENT_YEAR=$(date +'%Y')" >> "$GITHUB_OUTPUT"
+      - name: Substitute copyright variables in zensical.toml
+        env:
+          GIT_INFO: ${{ steps.gitinfo.outputs.GIT_INFO }}
+          BUILD_DATE: ${{ steps.gitinfo.outputs.BUILD_DATE }}
+          CURRENT_YEAR: ${{ steps.gitinfo.outputs.CURRENT_YEAR }}
+        run: |
+          cp zensical.toml zensical.toml.bak
+          envsubst '$BUILD_DATE $GIT_INFO $CURRENT_YEAR' \
+            < zensical.toml.bak > zensical.toml
+          rm zensical.toml.bak
+      - name: docs-deploy
+      # Inject version and document revision information into docs/ source      
+      # Build and deploy docs site and pdf
+        env: 
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER=$( CI/inject_version.sh )
+          MAJMIN=$(echo ${VER} | grep -o '[0-9]\+\.[0-9]\+')
+          git config user.name "GitHub Actions CI Publisher"
+          git config user.email "DyalogGithubActions@github.com"
+          git fetch origin gh-pages --depth=1
+          
+          # Released minors: those with a tag vX.Y.Z (no suffix).
+          RELEASED=$(git ls-remote --tags --refs origin 'v*' | sed 's|.*refs/tags/||' \
+            | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed -E 's/^v([0-9]+\.[0-9]+)\..*/\1/' | sort -uV)
+          NEWEST=$(echo "${RELEASED}" | tail -1)
+          if echo "${RELEASED}" | grep -qxF "${MAJMIN}"; then HIDDEN=false; else HIDDEN=true; fi
+
+          mike deploy --prop-set hidden=${HIDDEN} ${MAJMIN}
+          # "dev" follows master; a tag build leaves it alone.
+          if [ "${GITHUB_REF_NAME}" = "master" ]; then
+            mike alias --update-aliases --allow-empty ${MAJMIN} dev
+          fi
+          # "latest" is the newest released minor.
+          if [ "${MAJMIN}" = "${NEWEST}" ]; then
+            mike alias --update-aliases --allow-empty ${MAJMIN} latest
+          fi
+          git push origin gh-pages

@@ -8,7 +8,7 @@
 message ← ⎕SE.Link.Add name←expression 
 ```
 
-!!! ucmdhelp "Show User Command information in the session with `]LINK.Add -?`"
+!!! info "Show User Command information in the session with `]LINK.Add -?`"
 
 This function allows you to add one or more APL items to the link, creating the appropriate representation in the linked directory. New in 4.0 is that you can evaluate an expression and assign the result into the items before ``]LINK.Add`` is run. Note that a source file will only be created or updated if the item is in a linked namespace.
 

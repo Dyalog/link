@@ -6,7 +6,7 @@
     
     message ← ⎕SE.Link.Configure target [settings]
 
-!!! ucmdhelp "Show User Command information in the session with `]LINK.Configure -?`"
+!!! info "Show User Command information in the session with `]LINK.Configure -?`"
 
 ## Arguments
 

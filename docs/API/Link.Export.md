@@ -4,7 +4,7 @@
     
     msg ← {opts} ⎕SE.Link.Export (ns dir) 
 
-!!! ucmdhelp "Show User Command information in the session with `]LINK.Export -?`"
+!!! info "Show User Command information in the session with `]LINK.Export -?`"
 
 This function takes the same arguments as [Link.Create](Link.Create.md) but saves the contents of a namespace to directory without creating a Link.
 

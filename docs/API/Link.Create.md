@@ -5,7 +5,7 @@
     
     message ← {options} ⎕SE.Link.Create (namespace directory)
 
-!!! ucmdhelp "Show User Command information in the session with `]LINK.Create -?`"
+!!! info "Show User Command information in the session with `]LINK.Create -?`"
 
 ## Arguments
 

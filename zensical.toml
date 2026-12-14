@@ -1,0 +1,122 @@
+[project]
+site_name = "Link User Guide"
+site_url = "https://dyalog.github.io/link/"
+repo_url = "https://github.com/dyalog/link"
+repo_name = "Dyalog/Link"
+
+extra_css = ["documentation-theme-zensical/css/dyalog.css"]
+# Theme files that are not site content
+exclude_docs = """
+documentation-theme-zensical/README.md
+documentation-theme-zensical/LICENCE
+documentation-theme-zensical/zensical.example.toml
+documentation-theme-zensical/theme/
+"""
+# Stamped at deploy time by .github/workflows/docs-deploy.yml; see
+# docs/documentation-theme-zensical/zensical.example.toml
+copyright = '''
+Made with <a href="https://zensical.org/" target="_blank" rel="noopener"><strong>Zensical</strong></a><br/>
+Copyright &copy; 1982-$CURRENT_YEAR
+<strong><a href="https://dyalog.com" target="_blank" rel="noopener">Dyalog Limited</a></strong>
+(<button type="button" class="copy" title="Copy build info to the clipboard"
+  data-done="copied" data-fail="copy failed"
+  onclick="var b=this,s=b.nextElementSibling;
+    navigator.clipboard
+      ?navigator.clipboard.writeText(b.textContent.trim()).then(
+        function(){s.textContent=b.dataset.done},
+        function(){s.textContent=b.dataset.fail})
+      :s.textContent=b.dataset.fail">$BUILD_DATE $GIT_INFO</button><span class="copy-status" role="status"></span>).<br/>
+Except where otherwise noted, content on this site is licensed under a
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener"><strong>Creative Commons Attribution 4.0 International</strong></a>
+licence.
+'''
+
+nav = [
+  { "Overview" = [
+    "index.md",
+    "ReleaseNotes42.md",
+    "Discussion/TechDetails.md",
+    "Discussion/Workspaces.md",
+    "Discussion/History.md",
+  ] },
+  { "Install and Upgrade" = [
+    "Usage/Installation.md",
+    "ReleaseNotes42.md",
+  ] },
+  { "Working with Link" = [
+    "Usage/index.md",
+    "Usage/Arrays.md",
+    "Usage/ConfigFiles.md",
+    "Usage/Setup.md",
+    "Usage/WStoLink.md",
+  ] },
+  { "API & Command Reference" = [
+    "API/index.md",
+    "API/Link.Add.md",
+    "API/Link.Break.md",
+    "API/Link.CaseCode.md",
+    "API/Link.Create.md",
+    "API/Link.Configure.md",
+    "API/Link.Export.md",
+    "API/Link.Expunge.md",
+    "API/Link.Fix.md",
+    "API/Link.GetFileName.md",
+    "API/Link.GetItemName.md",
+    "API/Link.Import.md",
+    "API/Link.LaunchDir.md",
+    "API/Link.Notify.md",
+    "API/Link.Refresh.md",
+    "API/Link.Resync.md",
+    "API/Link.Status.md",
+    "API/Link.Stop.md",
+    "API/Link.Trace.md",
+    "API/Link.StripCaseCode.md",
+    "API/Link.TypeExtension.md",
+    "API/Link.Version.md",
+  ] },
+]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/bluesky"
+link = "https://bsky.app/profile/dyalog.bsky.social"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/facebook-f"
+link = "https://www.facebook.com/DyalogAPL"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/Dyalog"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/instagram"
+link = "https://instagram.com/dyalogapl"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin-in"
+link = "https://www.linkedin.com/company/dyalog-ltd-"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/mastodon"
+link = "https://mastodon.social/@dyalog"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/youtube"
+link = "https://www.youtube.com/@DyalogLtd"
+
+[project.extra]
+generator = false
+
+[project.extra.version]
+provider = "mike"
+
+[project.theme]
+# Variant, logo, favicon, fonts and palette come from
+# docs/documentation-theme-zensical/theme/mkdocs_theme.yml; set a key here to override it.
+custom_dir = "docs/documentation-theme-zensical/theme"
+features = [
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.instant",
+  "navigation.sections",
+]

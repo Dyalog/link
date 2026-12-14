@@ -92,7 +92,7 @@ If .NET is available, Link uses a File System Watcher to monitor linked director
 
 ### The Source of Link itself
 
-Link consists of a set of API functions which are loaded into the namespace `⎕SE.Link`, when APL starts, from **$DYALOG/StartupSession/Link**. The user command file **$DYALOG/SALT/SPICE/Link.dyalog** provides access to the interactive user command covers that exist for most of the API functions. Link 4.1 is pre-installed with Dyalog version 20.0 or later. To use version 4.1 with Dyalog 19.0, see the [installation instructions](../Usage/Installation.md).
+Link consists of a set of API functions which are loaded into the namespace `⎕SE.Link`, when APL starts, from **\$DYALOG/StartupSession/Link**. The user command file **\$DYALOG/SALT/SPICE/Link.dyalog** provides access to the interactive user command covers that exist for most of the API functions. Link 4.1 is pre-installed with Dyalog version 20.0 or later. To use version 4.1 with Dyalog 19.0, see the [installation instructions](../Usage/Installation.md).
 
 ### The Crawler
 

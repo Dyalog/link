@@ -4,7 +4,7 @@
     
     msg ← {opts} ⎕SE.Link.Resync ⍬
 
-!!! ucmdhelp "Show User Command information in the session with `]LINK.Resync -?`"
+!!! info "Show User Command information in the session with `]LINK.Resync -?`"
 
 `Link.Resync` will re-synchronise the contents of linked namespaces and the corresponding source directories. It is useful when:
 

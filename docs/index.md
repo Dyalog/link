@@ -17,7 +17,7 @@
 
 Link establishes ***links*** between one or more **namespaces** in the active APL workspace and corresponding **directories** containing APL source code in Unicode test files. For example, the following user command invocation will link a namespace called `myapp` to the folder `/home/sally/myapp`:
 
-```      apl
+```apl
       ]LINK.Create myapp /home/sally/myapp
 ```
 

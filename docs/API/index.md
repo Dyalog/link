@@ -4,7 +4,7 @@
 The Link API functions all reside in `⎕SE.Link`.
 
 The general syntax for Link API functions is as follows:
-```APL
+```apl
       message ← options ⎕SE.Link.FnName args
 ```
 where:

@@ -6,12 +6,12 @@ Use [Link.Create](../API/Link.Create.md) to Link a directory containing text sou
 
 The following example loads APL code from the folder **/users/sally/myapp** into a namespace called `myapp`.
 
-```APL
+```apl
       ⎕SE.Link.Create myapp '/users/sally/myapp'
 ```
 
 For ad hoc use in an interactive session, it might be more convenient to use the user command:
-```APL
+```apl
       ]LINK.Create myapp /users/sally/myapp
 ```
 

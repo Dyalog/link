@@ -8,7 +8,7 @@ Eventually, you may want to look at a project management system like [Cider](htt
 
 To illustrate, we will create a small application that uses the stats library that we created in the [section on basic usage](./index.md#starting-a-new-project). We will put the application into a namespace called `linkdemo`:
 
-```      apl
+```apl
       )clear
 clear ws
       )ns linkdemo
@@ -36,7 +36,7 @@ Our application is going to prompt the user for an input array and output the me
 
 We will need the `stats` code in the workspace as well, of course. Since we only intend to use it and don't want to risk making changes to its source code while testing our own application, we will use `]link.import` rather than `]link.create` to bring that code into the workspace. Note that after the import, `]link.status` still only reports a single link:
 
-```      apl
+```apl
       ]link.import stats /users/sally/stats
 Imported: #.stats ← /users/tmp/stats
 
