@@ -1,0 +1,102 @@
+/* Dyalog theme for Zensical (modern variant): fonts, brand colours and one
+   code rule. Everything else is stock Zensical. */
+
+@font-face {
+  font-family: "APL387";
+  src: url("../fonts/APL387/APL387.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans/IBMPlexSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans/IBMPlexSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans/IBMPlexSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("../fonts/IBMPlexSans/IBMPlexSans-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Zensical appends its own system fallbacks after these. All code uses the
+   APL face, inline spans included. */
+:root {
+  --md-text-font: "IBM Plex Sans";
+  --md-code-font: "APL387";
+}
+
+/* Dyalog brand palette: Raisin and Lotion neutrals, Lavender accent, Orange
+   links at the steps that pass WCAG AA on each background, Gunmetal code
+   wells in dark mode. */
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: #685bc7;
+  --md-default-fg-color: #232222;
+  --md-typeset-a-color: #ad4913;
+  --md-code-bg-color: #f2f1f0;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-accent-fg-color: #a49ddd;
+  --md-default-fg-color: #f2f1f0;
+  --md-default-bg-color: #232222;
+  /* The header, drawer and overlays use this translucent variant, which
+     stock defines separately from the colour above (54% opacity). */
+  --md-default-bg-color--light: #2322228a;
+  --md-typeset-a-color: #ff8842;
+  --md-code-bg-color: #151624;
+}
+
+/* Boxed output (]box, DISPLAY) is drawn with box characters; the stock code
+   line-height leaves gaps between the rows. */
+pre > code.language-apl {
+  line-height: 1.2;
+}
+
+/* Reference page titles carry the calling syntax as inline code. Stock lets
+   it break mid-expression; as an inline block it moves to the next line
+   whole, and wraps only when wider than the screen. */
+.md-typeset h1 code {
+  display: inline-block;
+}
+
+/* Footer build-stamp: a real <button> (see zensical.example.toml) painted down to read
+   as inline text. Keep the focus ring: it is the only cue a keyboard user has
+   that the stamp is operable. */
+.md-copyright .copy {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--md-typeset-a-color);
+  cursor: pointer;
+}
+.md-copyright .copy:hover,
+.md-copyright .copy:focus-visible {
+  color: var(--md-accent-fg-color);
+}
+.md-copyright .copy:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+.md-copyright .copy-status:not(:empty)::before {
+  content: " — ";
+}

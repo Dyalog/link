@@ -1,10 +1,18 @@
 [
   {
+    "version": "4.3",
+    "title": "4.3",
+    "aliases": [],
+    "properties": {
+      "hidden": true
+    }
+  },
+  {
     "version": "4.2",
     "title": "4.2",
     "aliases": [
-      "latest",
-      "dev"
+      "dev",
+      "latest"
     ]
   },
   {

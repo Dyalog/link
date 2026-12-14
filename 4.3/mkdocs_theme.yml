@@ -1,0 +1,25 @@
+# Dyalog defaults for [project.theme]. Zensical reads this file from the
+# project's theme.custom_dir and merges it under the project's own settings,
+# so a key set in zensical.toml replaces the one here (lists are replaced
+# whole, not merged). Paths are relative to docs/, so the theme must be
+# mounted at docs/documentation-theme-zensical, with
+# theme.custom_dir = "docs/documentation-theme-zensical/theme".
+variant: modern
+logo: documentation-theme-zensical/images/dyalog-logo_orange.svg
+favicon: documentation-theme-zensical/images/dyalog-ide-cube-2025.2.svg
+font: false # fonts are self-hosted by css/dyalog.css
+palette:
+  - media: "(prefers-color-scheme: light)"
+    scheme: default
+    primary: custom # colours come from css/dyalog.css
+    accent: custom
+    toggle:
+      icon: lucide/sun
+      name: Switch to dark mode
+  - media: "(prefers-color-scheme: dark)"
+    scheme: slate
+    primary: custom
+    accent: custom
+    toggle:
+      icon: lucide/moon
+      name: Switch to light mode
